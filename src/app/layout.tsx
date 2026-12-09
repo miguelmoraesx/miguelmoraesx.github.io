@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import type { ReactNode } from "react";
-import { portfolio } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -33,24 +32,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: portfolio.metadata.title,
-  description: portfolio.metadata.description,
+  title: "Miguel Moraes — Software Engineer & AI Security Researcher",
+  description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
   applicationName: "Miguel Moraes",
-  authors: [{ name: portfolio.profile.fullName }],
-  creator: portfolio.profile.fullName,
-  alternates: { canonical: "/" },
+  authors: [{ name: "Miguel Oliveira Moraes de Souza" }],
+  creator: "Miguel Oliveira Moraes de Souza",
   openGraph: {
-    title: portfolio.metadata.title,
-    description: portfolio.metadata.description,
+    title: "Miguel Moraes — Software Engineer & AI Security Researcher",
+    description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
     url: "/",
     type: "website",
     locale: "en_US",
     siteName: "Miguel Moraes",
+    images: [{ url: "/og-image.png", width: 1734, height: 907, alt: "Miguel Moraes — Software Engineer and AI Security Researcher" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: portfolio.metadata.title,
-    description: portfolio.metadata.description,
+    title: "Miguel Moraes — Software Engineer & AI Security Researcher",
+    description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
+    images: ["/og-image.png"],
   },
   icons: { icon: "/favicon.svg" },
 };

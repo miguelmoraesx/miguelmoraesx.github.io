@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/site.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm run build && npm run test"
   },
   "dependencies": {
-    "next": "16.3.0",
+    "next": "^16.5.1",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
