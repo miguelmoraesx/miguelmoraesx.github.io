@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: content.pt.metadata.description,
   alternates: { canonical: "/pt/", languages: { en: "/", "pt-BR": "/pt/" } },
   openGraph: { locale: "pt_BR" },
+  other: { "content-language": "pt-BR" },
 };
 
 export default function PortugueseHomePage() { return <PortfolioPage locale="pt" />; }

@@ -32,14 +32,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: "Miguel Moraes — Software Engineer & AI Security Researcher",
-  description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
+  title: "Miguel Moraes — Software Engineering, Cybersecurity & AI Security",
+  description: "Software Engineer working in AI Security, with experience in Android systems security and research across cybersecurity and language models.",
   applicationName: "Miguel Moraes",
   authors: [{ name: "Miguel Oliveira Moraes de Souza" }],
   creator: "Miguel Oliveira Moraes de Souza",
   openGraph: {
-    title: "Miguel Moraes — Software Engineer & AI Security Researcher",
-    description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
+    title: "Miguel Moraes — Software Engineering, Cybersecurity & AI Security",
+    description: "Software Engineer working in AI Security, with experience in Android systems security and cybersecurity research.",
     url: "/",
     type: "website",
     locale: "en_US",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Miguel Moraes — Software Engineer & AI Security Researcher",
-    description: "Software engineer working in AI security and applied research on evaluating language models for cybersecurity.",
+    title: "Miguel Moraes — Software Engineering, Cybersecurity & AI Security",
+    description: "Software Engineer working in AI Security, with experience in Android systems security and cybersecurity research.",
     images: ["/og-image.png"],
   },
   icons: { icon: "/favicon.svg" },

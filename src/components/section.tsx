@@ -11,7 +11,7 @@ type SectionProps = {
 
 export function Section({ id, index, title, intro, children, className = "" }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 py-24 sm:py-32 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 py-20 sm:py-24 ${className}`}>
       <div className="page-container">
         <header className="section-heading">
           <div className="flex items-baseline gap-3">

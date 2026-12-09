@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Miguel Moraes — Portfolio",
     short_name: "Miguel Moraes",
-    description: "Software engineering, AI security, and applied research on evaluating language models.",
+    description: "Software engineering, cybersecurity, systems security, AI security, and research.",
     start_url: "/",
     display: "standalone",
     background_color: "#f9faf8",

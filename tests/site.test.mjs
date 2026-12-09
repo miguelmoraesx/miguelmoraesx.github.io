@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const pages = [
-  ["out/index.html", "I build and study systems"],
-  ["out/pt/index.html", "Construo e estudo sistemas"],
+  ["out/index.html", "Engineering secure systems across AI, Android, and research"],
+  ["out/pt/index.html", "Engenharia de sistemas seguros entre IA, Android e pesquisa"],
   ["out/pondersec/index.html", "Technical &amp; research case study"],
   ["out/pt/pondersec/index.html", "Case study técnico e de pesquisa"],
 ];
@@ -23,4 +23,24 @@ test("crawl and social files are exported", async () => {
     const data = await readFile(path);
     assert.ok(data.length > 0, `${path} must not be empty`);
   }
+});
+
+test("homepage includes the required professional, project, and academic content", async () => {
+  const html = await readFile("out/index.html", "utf8");
+  for (const marker of [
+    "Freelance Software Engineer",
+    "Android System Security",
+    "AI &amp; agentic security",
+    "Functional Farkle",
+    "Concurrency Control in Operating Systems",
+    "Workshop / Minicourse",
+    "Design proposal · implementation not yet published",
+  ]) assert.ok(html.includes(marker), `missing ${marker}`);
+});
+
+test("Portuguese homepage keeps academic formats distinct", async () => {
+  const html = await readFile("out/pt/index.html", "utf8");
+  assert.ok(html.includes("Workshop / Minicurso"));
+  assert.ok(html.includes("Trabalho apresentado · Extensão"));
+  assert.ok(!html.includes("Cybersecurity expert"));
 });

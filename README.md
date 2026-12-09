@@ -1,11 +1,12 @@
 # Miguel Moraes — Portfolio
 
-Bilingual, statically generated portfolio for software engineering, AI security, and applied research. The site is published at [miguelmoraesx.github.io](https://miguelmoraesx.github.io).
+Bilingual, statically generated portfolio for software engineering, cybersecurity, systems security, AI security, and applied research. The site is published at [miguelmoraesx.github.io](https://miguelmoraesx.github.io).
 
 ## What is included
 
 - English and Brazilian Portuguese routes;
 - a dedicated PonderSec technical and research case study;
+- editorial experience, project, research, and domain sections driven by typed bilingual content;
 - dark and light themes with reduced-motion support;
 - semantic HTML, keyboard focus states, JSON-LD, Open Graph metadata, sitemap, robots, and a custom 404;
 - static export with no backend, analytics, paid service, or runtime secret;
@@ -40,9 +41,9 @@ This runs lint, TypeScript checks, the production static build, and exported-pag
 
 ## Content maintenance
 
-Public profile content is centralized in `src/data/content.ts`. Update both `en` and `pt` objects together. The PonderSec case study copy and architecture live in `src/components/case-study.tsx`.
+Public profile content is centralized in `src/data/content.ts`. Update both `en` and `pt` objects together. Experience, project, and skill rendering is split into focused components; the PonderSec case study copy and architecture live in `src/components/case-study.tsx`.
 
-The site deliberately avoids unsupported claims. Keep implemented work, research plans, and measured results distinct. Do not add confidential employer information, private repository findings, or unverified metrics.
+The site deliberately avoids unsupported claims. Keep implemented work, proposals, research plans, presentations, workshops, and measured results distinct. Do not add confidential employer information, private repository findings, or unverified metrics.
 
 ## Deployment
 
