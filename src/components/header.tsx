@@ -8,6 +8,8 @@ type Props = {
   theme: { light: string; dark: string };
   menu: { open: string; close: string };
   homeHref: string;
+  linkedin: string;
+  github: string;
 };
 
 const interactionScript = `
@@ -52,7 +54,7 @@ function ThemeToggle({ theme }: { theme: Props["theme"] }) {
   return <button type="button" data-theme-toggle data-light-label={theme.light} data-dark-label={theme.dark} aria-label={theme.dark} className="theme-toggle focus-ring inline-flex size-9 items-center justify-center rounded-full text-[var(--muted-strong)] hover:bg-[var(--surface)]"><Moon className="theme-icon-moon size-4" /><Sun className="theme-icon-sun size-4" /></button>;
 }
 
-export function Header({ brand, nav, languageLabel, languageHref, theme, menu, homeHref }: Props) {
+export function Header({ brand, nav, languageLabel, languageHref, theme, menu, homeHref, linkedin, github }: Props) {
   return <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color:var(--header)] backdrop-blur-xl">
     <div className="page-container flex h-17 items-center justify-between gap-6">
       <a href={homeHref} className="focus-ring text-sm font-semibold tracking-[-0.02em]">{brand}<span className="text-[var(--accent)]">.</span></a>
@@ -60,7 +62,8 @@ export function Header({ brand, nav, languageLabel, languageHref, theme, menu, h
         <nav aria-label="Primary navigation" className="flex items-center gap-6">{nav.map(([label, href]) => <a key={href} href={href} className="nav-link focus-ring">{label}</a>)}</nav>
         <span aria-hidden="true" className="h-4 w-px bg-[var(--line-strong)]" />
         <a href={languageHref} className="nav-link focus-ring">{languageLabel}</a><ThemeToggle theme={theme} />
-        <a href="https://github.com/miguelmoraesx" target="_blank" rel="noopener noreferrer" className="nav-link focus-ring gap-1.5">GitHub <ArrowUpRight className="size-3" /></a>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" className="nav-link focus-ring gap-1.5">LinkedIn <ArrowUpRight className="size-3" /></a>
+        <a href={github} target="_blank" rel="noopener noreferrer" className="nav-link focus-ring gap-1.5">GitHub <ArrowUpRight className="size-3" /></a>
       </div>
       <div className="flex items-center gap-1 lg:hidden">
         <a href={languageHref} className="focus-ring px-2 text-xs font-medium">{languageLabel}</a><ThemeToggle theme={theme} />
@@ -69,7 +72,7 @@ export function Header({ brand, nav, languageLabel, languageHref, theme, menu, h
     </div>
     <nav hidden id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-[var(--line)] bg-[var(--background)] px-5 py-7 lg:hidden"><div className="mx-auto flex max-w-[1180px] flex-col">
       {nav.map(([label, href]) => <a key={href} href={href} className="focus-ring border-b border-[var(--line)] py-3 text-xl tracking-[-0.02em]">{label}</a>)}
-      <a href="https://github.com/miguelmoraesx" target="_blank" rel="noopener noreferrer" className="text-link focus-ring mt-6">GitHub <ArrowUpRight className="size-4" /></a>
+      <div className="mt-6 flex flex-wrap gap-5"><a href={linkedin} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">LinkedIn <ArrowUpRight className="size-4" /></a><a href={github} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">GitHub <ArrowUpRight className="size-4" /></a></div>
     </div></nav>
     <script dangerouslySetInnerHTML={{ __html: interactionScript }} />
   </header>;

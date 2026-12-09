@@ -1,5 +1,6 @@
 import type { Locale } from "@/data/content";
 import { getContent } from "@/data/content";
+import Image from "next/image";
 import { ArrowUpRight } from "./icons";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -7,7 +8,7 @@ import { Header } from "./header";
 const copy = {
   en: {
     label: "Technical & research case study", title: "PonderSec", lead: "Exploring cross-model evaluation for cybersecurity answers — and making the gap between a working prototype and validated research explicit.",
-    status: "Collaborative prototype · PIBITI/CNPq research", back: "Back to selected work", repo: "View repository", sections: ["Research problem", "Implemented system", "Evaluation method", "Engineering decisions", "Current boundary", "Future directions"],
+    status: "Collaborative prototype · PIBITI/CNPq research", back: "Back to PonderSec", official: "Visit official website", repo: "View source code", surface: "Official public interface", surfaceText: "The official PonderSec website currently offers a public cybersecurity chat in Portuguese, English, and Spanish. It is a distinct public artifact from the multi-model Django prototype documented below.", sections: ["Research problem", "Implemented system", "Evaluation method", "Engineering decisions", "Current boundary", "Future directions"],
     problem: "Language models can produce fluent cybersecurity answers while still being incomplete, misleading, or technically wrong. PonderSec investigates whether models can act both as respondents and peer judges — and what evidence is needed before trusting those judgments.",
     implemented: "The checked-in prototype is an authenticated Django application. One question is sent to up to four configured model providers. For every successful answer, each other available model is asked to judge it, producing a complete directed matrix of up to twelve evaluations.",
     method: "Each judge receives the original question, one candidate answer, and a fixed rubric: relevance, depth, accuracy, and directness, scored from 0 to 5, plus a written rationale. The browser parses and presents the results. This is an exploratory LLM-as-a-judge workflow — not yet a controlled benchmark.",
@@ -19,7 +20,7 @@ const copy = {
   },
   pt: {
     label: "Case study técnico e de pesquisa", title: "PonderSec", lead: "Explorando avaliação cruzada de respostas de cibersegurança — com separação explícita entre um protótipo funcional e pesquisa validada.",
-    status: "Protótipo colaborativo · Pesquisa PIBITI/CNPq", back: "Voltar aos projetos", repo: "Ver repositório", sections: ["Problema de pesquisa", "Sistema implementado", "Método de avaliação", "Decisões de engenharia", "Limites atuais", "Próximos passos"],
+    status: "Protótipo colaborativo · Pesquisa PIBITI/CNPq", back: "Voltar ao PonderSec", official: "Visitar site oficial", repo: "Ver código-fonte", surface: "Interface pública oficial", surfaceText: "O site oficial do PonderSec oferece atualmente um chat público de cibersegurança em português, inglês e espanhol. Ele é um artefato público distinto do protótipo Django multi-modelo documentado abaixo.", sections: ["Problema de pesquisa", "Sistema implementado", "Método de avaliação", "Decisões de engenharia", "Limites atuais", "Próximos passos"],
     problem: "Modelos de linguagem podem produzir respostas de cibersegurança fluentes e ainda assim incompletas, enganosas ou tecnicamente incorretas. O PonderSec investiga se modelos podem atuar como respondentes e avaliadores — e quais evidências são necessárias antes de confiar nesses julgamentos.",
     implemented: "O protótipo versionado é uma aplicação Django autenticada. Uma pergunta é enviada a até quatro provedores configurados. Para cada resposta bem-sucedida, os demais modelos disponíveis são convidados a avaliá-la, produzindo uma matriz direcionada completa com até doze avaliações.",
     method: "Cada avaliador recebe a pergunta original, uma resposta candidata e uma rubrica fixa: relevância, profundidade, precisão e objetividade, com notas de 0 a 5 e justificativa textual. O navegador interpreta e apresenta os resultados. É um fluxo exploratório de LLM-as-a-judge — ainda não um benchmark controlado.",
@@ -45,10 +46,11 @@ export function CaseStudy({ locale }: { locale: Locale }) {
   const languageHref = locale === "en" ? "/pt/pondersec/" : "/pondersec/";
   return <>
     <a href="#case-content" className="skip-link">{c.skip}</a>
-    <Header brand={c.shortName} nav={[[t.back, `${home}#work`]]} languageLabel={c.languageLabel} languageHref={languageHref} theme={c.theme} menu={c.menu} homeHref={home} />
+    <Header brand={c.shortName} nav={[[t.back, `${home}#pondersec`]]} languageLabel={c.languageLabel} languageHref={languageHref} theme={c.theme} menu={c.menu} homeHref={home} linkedin={c.linkedin} github={c.github} />
     <main id="case-content">
-      <header className="case-hero border-b border-[var(--line)]"><div className="page-container py-20 sm:py-28"><p className="eyebrow">{t.label}</p><h1 className="mt-7 text-[clamp(4.5rem,14vw,11rem)] font-medium leading-[.78] tracking-[-.085em]">{t.title}</h1><p className="mt-12 max-w-3xl text-xl leading-8 tracking-[-.025em] text-[var(--muted-strong)] sm:text-3xl sm:leading-[1.35]">{t.lead}</p><div className="mt-10 flex flex-wrap items-center gap-4"><span className="status-dot">{t.status}</span><a href={c.pondersecRepo} target="_blank" rel="noopener noreferrer" className="text-link">{t.repo}<ArrowUpRight className="size-4" /></a></div></div></header>
+      <header className="case-hero border-b border-[var(--line)]"><div className="page-container py-20 sm:py-28"><p className="eyebrow">{t.label}</p><h1 className="mt-7 text-[clamp(4.5rem,14vw,11rem)] font-medium leading-[.78] tracking-[-.085em]">{t.title}</h1><p className="mt-12 max-w-3xl text-xl leading-8 tracking-[-.025em] text-[var(--muted-strong)] sm:text-3xl sm:leading-[1.35]">{t.lead}</p><div className="mt-10 flex flex-wrap items-center gap-5"><span className="status-dot">{t.status}</span><a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="button-link">{t.official}<ArrowUpRight className="size-4" /></a><a href={c.pondersecRepo} target="_blank" rel="noopener noreferrer" className="text-link">{t.repo}<ArrowUpRight className="size-4" /></a></div></div></header>
       <div className="page-container py-20 sm:py-28">
+        <section className="case-surface"><a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="product-preview focus-ring"><Image src="/pondersec-official.png" alt={c.featured.imageAlt} width={1440} height={900} sizes="(max-width: 900px) 100vw, 70vw" /></a><div><p className="eyebrow">{t.surface}</p><p>{t.surfaceText}</p></div></section>
         <section className="case-grid"><p className="case-index">01 · {t.sections[0]}</p><div><h2>{t.sections[0]}</h2><p className="case-lead">{t.problem}</p></div></section>
         <section className="case-grid"><p className="case-index">02 · {t.sections[1]}</p><div><h2>{t.sections[1]}</h2><p>{t.implemented}</p><Architecture locale={locale} /></div></section>
         <section className="case-grid"><p className="case-index">03 · {t.sections[2]}</p><div><h2>{t.sections[2]}</h2><p>{t.method}</p><div className="rubric-grid">{(locale === "pt" ? ["Relevância", "Profundidade", "Precisão", "Objetividade"] : ["Relevance", "Depth", "Accuracy", "Directness"]).map((item, i) => <div key={item}><span>0{i + 1}</span><strong>{item}</strong><small>0—5</small></div>)}</div></div></section>

@@ -244,6 +244,74 @@ button:focus-visible {
   opacity: 1;
 }
 
+.featured-project {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.product-preview {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0e2922;
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.product-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 300ms ease;
+}
+
+.product-preview:hover img { transform: scale(1.012); }
+
+.featured-copy h3 {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.featured-copy > p:not(.eyebrow) {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.research-list { border-top: 1px solid var(--line-strong); }
+
+.research-item {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.research-item h3 {
+  max-width: 50rem;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.case-surface {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 6rem;
+}
+
+.case-surface p:not(.eyebrow) {
+  margin-top: 1rem;
+  max-width: 45rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
 .status-dot {
   display: inline-flex;
   align-items: center;
@@ -443,6 +511,9 @@ button:focus-visible {
 }
 
 @media (min-width: 900px) {
+  .featured-project { grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 4.5rem; }
+  .research-item { grid-template-columns: minmax(150px, .35fr) minmax(0, 1.65fr); gap: 4rem; padding-block: 3.5rem; }
+  .case-surface { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr); align-items: center; gap: 4rem; }
   .case-grid { grid-template-columns: minmax(180px, .4fr) minmax(0, 1.6fr); gap: 5rem; padding-block: 7rem; }
   .architecture { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .architecture-step { grid-template-columns: 1fr; align-content: start; min-height: 8rem; }
