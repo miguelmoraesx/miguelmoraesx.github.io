@@ -211,12 +211,58 @@ button { cursor: pointer; }
   .architecture figcaption { grid-column: 1 / -1; }
 }
 
+.motion-composition { margin: -1rem 0 1.75rem; }
+.signal-map { width: 100%; max-width: 280px; height: auto; color: var(--accent); overflow: visible; }
+.signal-grid { stroke: var(--line); stroke-width: .7; }
+.signal-orbit { stroke: currentColor; stroke-width: .8; transform-origin: 140px 80px; }
+.signal-orbit circle { fill: currentColor; stroke: none; }
+.signal-orbit-secondary { opacity: .5; }
+.signal-cross { stroke: currentColor; stroke-width: 1; }
+.signal-core { stroke: currentColor; stroke-dasharray: 2 5; opacity: .55; }
+.motion-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--muted); font-size: .75rem; }
+.motion-toggle:hover { color: var(--accent); }
+.motion-toggle span { width: 1rem; }
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -.45rem; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms ease; }
+.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+
+@keyframes signal-orbit { to { transform: rotate(360deg); } }
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-motion="active"] .signal-orbit { animation: signal-orbit 32s linear infinite; }
+  :root[data-motion="active"] .signal-orbit-secondary { animation-duration: 44s; animation-direction: reverse; }
+  .motion-composition[data-visible="false"] .signal-orbit { animation-play-state: paused !important; }
+  .hero-main > * { animation: hero-arrive 700ms cubic-bezier(.22,1,.36,1) both; }
+  .hero-main > :nth-child(2) { animation-delay: 80ms; }
+  .hero-main > :nth-child(3) { animation-delay: 160ms; }
+  .hero-main > :nth-child(4) { animation-delay: 240ms; }
+  .button-link { transition: transform 220ms ease, color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+  .text-link svg, .button-link svg { transition: transform 220ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .button-link:hover { transform: translateY(-3px); }
+    .text-link:hover svg, .button-link:hover svg { transform: translate(2px, -2px); }
+    .product-preview:hover img { transform: scale(1.035); }
+  }
+  :root[data-motion="paused"] .hero-main > * { animation: none; }
+  :root[data-motion="paused"] .button-link,
+  :root[data-motion="paused"] .text-link svg,
+  :root[data-motion="paused"] .button-link svg,
+  :root[data-motion="paused"] .product-preview img { transform: none; }
+}
+
+@media (max-width: 899px) {
+  .motion-composition { float: right; width: min(42%, 220px); margin: 0 0 1rem 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
 @media print {
+  .motion-composition { display: none !important; }
   header, footer, .skip-link { display: none !important; }
   :root, :root[data-theme] { --background: white; --foreground: black; --surface: white; --muted: #444; --muted-strong: #222; --line: #ccc; --line-strong: #999; color-scheme: light; }
   section { break-inside: avoid; }

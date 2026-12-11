@@ -7,6 +7,7 @@ import { Header } from "./header";
 import { ProjectList } from "./project-list";
 import { Section } from "./section";
 import { SkillsGrid } from "./skills-grid";
+import { PortfolioMotion } from "./portfolio-motion";
 
 export function PortfolioPage({ locale }: { locale: Locale }) {
   const c = getContent(locale);
@@ -43,6 +44,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
             </nav>
           </div>
           <aside className="hero-aside">
+            <PortfolioMotion locale={locale} />
             <p className="eyebrow">{locale === "pt" ? "Áreas principais" : "Core domains"}</p>
             <ul className="domain-list">{c.hero.domains.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul>
             <p className="eyebrow profile-label">{c.hero.profileLinks}</p>
