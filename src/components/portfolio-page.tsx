@@ -34,7 +34,6 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
     <Header brand={c.shortName} nav={c.nav} languageLabel={c.languageLabel} languageHref={c.languageHref} theme={c.theme} menu={c.menu} homeHref={home} linkedin={c.linkedin} github={c.github} />
     <main id="main-content">
       <section id="top" className="hero border-b border-[var(--line)]">
-        <div className="hero-atmosphere" aria-hidden="true"><i /><i /><span /></div>
         <div className="page-container hero-layout">
           <div className="hero-main">
             <p className="eyebrow">{c.hero.eyebrow}</p>
@@ -48,7 +47,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
             </nav>
           </div>
           <aside className="hero-aside">
-            <PortfolioMotion locale={locale} />
+            <PortfolioMotion />
             <p className="eyebrow">{locale === "pt" ? "Áreas principais" : "Core domains"}</p>
             <ul className="domain-list">{c.hero.domains.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul>
             <p className="eyebrow profile-label">{c.hero.profileLinks}</p>
@@ -56,8 +55,6 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
           </aside>
         </div>
       </section>
-
-      <SecurityDisclosures locale={locale} />
 
       <Section id="experience" index={c.sections.experience[0]} title={c.sections.experience[1]} intro={c.sections.experience[2]}>
         <ExperienceList items={c.experience} />
@@ -74,6 +71,8 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
         <div className="project-group"><p className="eyebrow">{c.projectLabels.featured}</p><ProjectList projects={c.projects} /></div>
         <div className="project-group secondary-projects"><p className="eyebrow">{c.projectLabels.secondary}</p><ProjectList projects={c.secondaryProjects} compact /></div>
       </Section>
+
+      <SecurityDisclosures locale={locale} />
 
       <Section id="research" index={c.sections.research[0]} title={c.sections.research[1]} intro={c.sections.research[2]} className="bg-[var(--surface)]">
         <div className="research-list">{c.research.items.map((item) => <article key={item.title} className="research-item"><div><p className="eyebrow">{item.type}</p><p className="entry-period">{item.year}</p></div><div><h3>{item.title}</h3><p className="research-meta">{item.meta}</p><p className="research-copy">{item.text}</p><div className="link-cluster">{item.links.map(([label, href]) => <a key={href} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="text-link focus-ring">{label}<ArrowUpRight className="size-4" /></a>)}</div></div></article>)}</div>

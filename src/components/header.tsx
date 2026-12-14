@@ -55,7 +55,7 @@ function ThemeToggle({ theme }: { theme: Props["theme"] }) {
 }
 
 export function Header({ brand, nav, languageLabel, languageHref, theme, menu, homeHref, linkedin, github }: Props) {
-  return <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color:var(--header)] backdrop-blur-xl">
+  return <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--background)]">
     <div className="page-container flex h-17 items-center justify-between gap-6">
       <a href={homeHref} className="focus-ring text-sm font-semibold tracking-[-0.02em]">{brand}<span className="text-[var(--accent)]">.</span></a>
       <div className="hidden items-center gap-6 lg:flex">

@@ -217,7 +217,7 @@ button { cursor: pointer; }
 .disclosure-badge:hover { border-color: var(--accent); }
 .disclosures-grid { display: grid; gap: 1.25rem; }
 .cve-card { position: relative; isolation: isolate; display: flex; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line-strong); background: var(--background); overflow: hidden; transition: border-color 250ms ease; }
-.cve-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(400px circle at var(--pointer-x, 50%) var(--pointer-y, 0%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 75%); }
+
 .cve-card:hover, .cve-card:focus-within { border-color: var(--accent); }
 .cve-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; color: var(--accent); font-family: ui-monospace, monospace; font-size: .75rem; }
 .cve-card h3 { margin-top: 1.75rem; font-size: clamp(1.2rem, 2.3vw, 1.65rem); font-weight: 550; letter-spacing: -.035em; }
@@ -240,70 +240,19 @@ button { cursor: pointer; }
 .signal-orbit-secondary { opacity: .5; }
 .signal-cross { stroke: currentColor; stroke-width: 1; }
 .signal-core { stroke: currentColor; stroke-dasharray: 2 5; opacity: .55; }
-.motion-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--muted); font-size: .75rem; }
-.motion-toggle:hover { color: var(--accent); }
-.motion-toggle span { width: 1rem; }
-.motion-toggle { position: fixed; bottom: 1rem; right: 1rem; z-index: 60; padding: .25rem .85rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--header); backdrop-filter: blur(12px); box-shadow: 0 4px 20px #0000000a; }
-footer { padding-bottom: 5rem !important; }
-.hero-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hero-atmosphere i { position: absolute; width: 65%; height: 85%; border-radius: 50%; top: -20%; right: -20%; background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%); }
-.hero-atmosphere i:nth-child(2) { top: 40%; right: 45%; opacity: .65; }
-.hero-atmosphere span { position: absolute; top: 0; bottom: 0; left: 12%; width: 1px; background: linear-gradient(transparent, var(--accent), transparent); opacity: .25; }
-.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--pointer-x, 75%) var(--pointer-y, 35%), color-mix(in srgb, var(--accent) 8%, transparent), transparent); opacity: 0; transition: opacity 400ms ease; }
-.hero-layout { z-index: 1; }
-.signal-pulse { stroke: currentColor; opacity: 0; transform-origin: 140px 80px; }
-.skill-group { position: relative; }
-.skill-group::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 250ms ease; }
-.project-row::before, .skill-group::before { background: radial-gradient(450px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 75%); }
-.skill-group > * { position: relative; }
-.skill-group:focus-within::before { opacity: 1; }
-.project-content h3, .skill-group h3 { transition: color 250ms ease, translate 250ms ease; }
-.experience-entry { position: relative; }
-.experience-entry::before { content: ""; position: absolute; left: 0; top: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-@keyframes atmosphere-drift { from { transform: translate(-6%, -5%) scale(.95); } to { transform: translate(14%, 12%) scale(1.15); } }
-@keyframes signal-scan { from { transform: translateX(0); } to { transform: translateX(85vw); } }
-@keyframes signal-pulse { 0% { transform: scale(.7); opacity: 0; } 20% { opacity: .4; } 100% { transform: scale(2.8); opacity: 0; } }
-@keyframes timeline-draw { to { transform: scaleX(1); } }
 .nav-link { position: relative; }
 .nav-link::after { content: ""; position: absolute; left: 0; bottom: -.45rem; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms ease; }
 .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
 
-@keyframes signal-orbit { to { transform: rotate(360deg); } }
 @keyframes hero-arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-motion="active"] .hero-atmosphere i { animation: atmosphere-drift 12s ease-in-out infinite alternate; }
-  :root[data-motion="active"] .hero-atmosphere i:nth-child(2) { animation-delay: -6s; animation-direction: alternate-reverse; }
-  :root[data-motion="active"] .hero-atmosphere span { animation: signal-scan 14s linear infinite; }
-  :root[data-motion="active"] .signal-pulse { animation: signal-pulse 5s ease-out infinite; }
-  :root[data-motion="active"] .signal-pulse-delayed { animation-delay: 2.5s; }
-  :root[data-motion="active"] .signal-core { animation: signal-orbit 16s linear infinite reverse; transform-origin: 140px 80px; }
-  .hero[data-visible="false"] .hero-atmosphere *, .hero[data-visible="false"] .signal-map *,
-  :root[data-tab-hidden="true"] .hero-atmosphere *, :root[data-tab-hidden="true"] .signal-map * { animation-play-state: paused !important; }
-  @supports (animation-timeline: view()) {
-    :root[data-motion="active"] .experience-entry::before { animation: timeline-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-  }
-  :root[data-motion="active"] .signal-orbit { animation: signal-orbit 32s linear infinite; }
-  :root[data-motion="active"] .signal-orbit-secondary { animation-duration: 44s; animation-direction: reverse; }
-  .motion-composition[data-visible="false"] .signal-orbit { animation-play-state: paused !important; }
-  .hero-main > * { animation: hero-arrive 700ms cubic-bezier(.22,1,.36,1) both; }
-  .hero-main > :nth-child(2) { animation-delay: 80ms; }
-  .hero-main > :nth-child(3) { animation-delay: 160ms; }
-  .hero-main > :nth-child(4) { animation-delay: 240ms; }
-  .button-link { transition: transform 220ms ease, color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
-  .text-link svg, .button-link svg { transition: transform 220ms ease; }
+  /* One short entrance; scrolling and pointer movement do not run animations. */
+  .hero-main > * { animation: hero-arrive 350ms ease-out both; }
+  .button-link { transition: transform 160ms ease, color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
   @media (hover: hover) and (pointer: fine) {
-    :root[data-motion="active"] .hero:hover::after, :root[data-motion="active"] .skill-group:hover::before { opacity: 1; }
-    :root[data-motion="active"] .project-row:hover h3, :root[data-motion="active"] .skill-group:hover h3 { translate: 5px 0; color: var(--accent); }
-    .button-link:hover { transform: translateY(-3px); }
-    .text-link:hover svg, .button-link:hover svg { transform: translate(2px, -2px); }
-    .product-preview:hover img { transform: scale(1.035); }
+    .button-link:hover { transform: translateY(-2px); }
   }
-  :root[data-motion="paused"] .hero-main > * { animation: none; }
-  :root[data-motion="paused"] .button-link,
-  :root[data-motion="paused"] .text-link svg,
-  :root[data-motion="paused"] .button-link svg,
-  :root[data-motion="paused"] .product-preview img { transform: none; }
 }
 
 @media (max-width: 899px) {
@@ -311,13 +260,12 @@ footer { padding-bottom: 5rem !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-toggle { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
 @media print {
-  .motion-composition, .hero-atmosphere, .hero::after { display: none !important; }
+  .motion-composition { display: none !important; }
   header, footer, .skip-link { display: none !important; }
   :root, :root[data-theme] { --background: white; --foreground: black; --surface: white; --muted: #444; --muted-strong: #222; --line: #ccc; --line-strong: #999; color-scheme: light; }
   section { break-inside: avoid; }
