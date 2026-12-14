@@ -46,8 +46,8 @@ const interactionScript = `
   nav.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
   window.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !nav.hidden) close(true); });
   };
-  if (document.readyState === 'complete') setTimeout(init, 0);
-  else window.addEventListener('load', init, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
 })();`;
 
 function ThemeToggle({ theme }: { theme: Props["theme"] }) {

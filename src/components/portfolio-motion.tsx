@@ -1,4 +1,4 @@
-/** Static decoration: no client bundle, observers, or continuous animation. */
+/** CSS-only decoration: just one small orbit rotates. */
 export function PortfolioMotion() {
   return <div className="motion-composition">
     <svg className="signal-map" viewBox="0 0 280 160" fill="none" aria-hidden="true">
