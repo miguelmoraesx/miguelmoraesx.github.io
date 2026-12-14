@@ -16,5 +16,8 @@ export function Resume({ locale }: { locale: Locale }) {
     <ul>{disclosures.map(item => <li key={item.id}><a href={item.record}>{item.id}</a> · {item.summary[locale]}</li>)}</ul>
     <h2>{c.research.education.degree}</h2><p>{c.research.education.school} · 2024–2028 ({pt ? "previsão" : "expected"})</p>
     <p>{c.about[0]}</p>
+    <p>{c.about[1]}</p>
+    <h2>{pt ? "Prêmios" : "Awards"}</h2>
+    {c.awards.map(([year, title, text]) => <article key={`${year}-${title}`}><h3>{year} · {title}</h3><p>{text}</p></article>)}
   </main>;
 }

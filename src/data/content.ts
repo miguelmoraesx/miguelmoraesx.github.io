@@ -84,8 +84,9 @@ export const content = {
           { title: "System internals", text: "Android internals, Linux and Android kernel concepts, HAL boundaries, lower-level debugging, and analysis of system attack surfaces." },
           { title: "Dynamic & malware analysis", text: "Investigation of application and malware behavior—including droppers—using runtime analysis and dynamic instrumentation with Frida." },
           { title: "Security tooling", text: "Tooling and experiments involving eBPF with Rust, alongside Java, Kotlin, and assembly-level concepts for understanding system behavior." },
+          { title: "Samsung Knox", text: "Participation in the global Samsung Knox project during Android security work." },
         ],
-        technologies: ["Android internals", "Kernel", "HAL", "Frida", "eBPF", "Rust", "Java", "Kotlin"],
+        technologies: ["Samsung Knox", "Android internals", "Kernel", "HAL", "Frida", "eBPF", "Rust", "Java", "Kotlin"],
       },
       {
         org: "Independent",
@@ -175,7 +176,7 @@ export const content = {
         { type: "Workshop / Minicourse", year: "2026 · 2 hours", title: "Cibersegurança no Cotidiano: Boas Práticas para uma Vida Digital Mais Segura", meta: "XXXI ENAPET · Botucatu, São Paulo, Brazil", text: "Cybersecurity education and extension activity focused on digital-safety awareness and practical habits for safer use of devices, online accounts, and digital services.", links: [["Event", "https://eventos.reitoria.unesp.br/enapet-2026/"]] },
         { type: "Work presented · Extension", year: "2026", title: "Do ensino médio à Computação: abordagem extensionista do PET para divulgação científica", meta: "XXXI ENAPET · Botucatu, São Paulo, Brazil", text: "Scientific communication based on a PET Computação outreach initiative connecting public-school students with computing degrees, university access, research, and career paths. Supporting survey instruments are public; no DOI or formal proceedings link was verified.", links: [["Event", "https://eventos.reitoria.unesp.br/enapet-2026/"], ["Research materials", "https://github.com/miguelmoraesx/enapet"]] },
       ],
-      education: { degree: "B.Sc. in Computer Science", school: "Federal University of Amazonas · Institute of Computing", text: "Undergraduate since 2024 and a member of PET Computação, integrating teaching, research, and extension." },
+      education: { degree: "B.Sc. in Computer Science", school: "Federal University of Amazonas · Institute of Computing", text: "Undergraduate since 2024 and a member of PET Computação, integrating teaching, research, and extension. Participated in the global Samsung Knox project during my Android security work." },
     },
     skills: [
       { title: "AI security", description: "Security analysis for AI-enabled and agentic software.", items: ["Agentic systems", "MCP security", "LLM attack surfaces", "Secure code analysis"] },
@@ -187,7 +188,7 @@ export const content = {
       ["2023", "Gold Medal · 26th Brazilian Astronomy and Astronautics Olympiad", "National school-level science olympiad; also listed in the 2023–24 international selection process."],
       ["2022", "Silver Medal · 25th Brazilian Astronomy and Astronautics Olympiad", "Awarded by the Brazilian Astronomy and Astronautics Olympiad (OBA)."],
     ],
-    about: ["I’m part of the ninth cohort of Motorola DevTitans, where I study embedded Android and how software interacts with devices."],
+    about: ["I’m part of the ninth cohort of Motorola DevTitans, where I study embedded Android and how software interacts with devices.", "I also participated in the global Samsung Knox project during my Android security work."],
     contact: { heading: "Have a problem you’d like to work on together?", linkedinCta: "Connect on LinkedIn", emailLabel: "Email", locationLabel: "Based in", location: "Manaus, Amazonas, Brazil" },
   },
   pt: {
@@ -240,8 +241,9 @@ export const content = {
           { title: "System Internals", text: "Android internals, conceitos de Linux e Android Kernel, limites da HAL, debugging de baixo nível e análise de superfícies de ataque do sistema." },
           { title: "Dynamic & Malware Analysis", text: "Investigação do comportamento de aplicações e malware — incluindo droppers — por análise em runtime e instrumentação dinâmica com Frida." },
           { title: "Security Tooling", text: "Ferramentas e experimentos envolvendo eBPF com Rust, além de Java, Kotlin e conceitos de Assembly para compreender o comportamento do sistema." },
+          { title: "Samsung Knox", text: "Participação no projeto global Samsung Knox durante a atuação em segurança Android." },
         ],
-        technologies: ["Android internals", "Kernel", "HAL", "Frida", "eBPF", "Rust", "Java", "Kotlin"],
+        technologies: ["Samsung Knox", "Android internals", "Kernel", "HAL", "Frida", "eBPF", "Rust", "Java", "Kotlin"],
       },
       {
         org: "Independente",
@@ -331,7 +333,7 @@ export const content = {
         { type: "Workshop / Minicurso", year: "2026 · 2 horas", title: "Cibersegurança no Cotidiano: Boas Práticas para uma Vida Digital Mais Segura", meta: "XXXI ENAPET · Botucatu, São Paulo, Brasil", text: "Atividade de educação e extensão em cibersegurança voltada à conscientização em segurança digital e a práticas para o uso mais seguro de dispositivos, contas e serviços digitais.", links: [["Evento", "https://eventos.reitoria.unesp.br/enapet-2026/"]] },
         { type: "Trabalho apresentado · Extensão", year: "2026", title: "Do ensino médio à Computação: abordagem extensionista do PET para divulgação científica", meta: "XXXI ENAPET · Botucatu, São Paulo, Brasil", text: "Comunicação científica baseada em uma iniciativa do PET Computação que aproximou estudantes da rede pública dos cursos de Computação, acesso à universidade, pesquisa e possibilidades profissionais. Os instrumentos estão públicos; nenhum DOI ou link formal em anais foi confirmado.", links: [["Evento", "https://eventos.reitoria.unesp.br/enapet-2026/"], ["Materiais da pesquisa", "https://github.com/miguelmoraesx/enapet"]] },
       ],
-      education: { degree: "Bacharelado em Ciência da Computação", school: "Universidade Federal do Amazonas · Instituto de Computação", text: "Graduando desde 2024 e integrante do PET Computação, articulando ensino, pesquisa e extensão." },
+      education: { degree: "Bacharelado em Ciência da Computação", school: "Universidade Federal do Amazonas · Instituto de Computação", text: "Graduando desde 2024 e integrante do PET Computação, articulando ensino, pesquisa e extensão. Participei do projeto global Samsung Knox durante minha atuação em segurança Android." },
     },
     skills: [
       { title: "AI Security", description: "Análise de segurança para software baseado em IA e sistemas agentic.", items: ["Sistemas agentic", "MCP Security", "Superfícies de LLMs", "Secure code analysis"] },
@@ -343,7 +345,7 @@ export const content = {
       ["2023", "Medalha de ouro · 26ª Olimpíada Brasileira de Astronomia e Astronáutica", "Olimpíada científica nacional; também relacionado no processo de seletivas internacionais 2023–24."],
       ["2022", "Medalha de prata · 25ª Olimpíada Brasileira de Astronomia e Astronáutica", "Premiação da Olimpíada Brasileira de Astronomia e Astronáutica (OBA)."],
     ],
-    about: ["Faço parte da nona turma do Motorola DevTitans, onde estudo Android embarcado e a integração entre software e dispositivos."],
+    about: ["Faço parte da nona turma do Motorola DevTitans, onde estudo Android embarcado e a integração entre software e dispositivos.", "Também participei do projeto global Samsung Knox durante minha atuação em segurança Android."],
     contact: { heading: "Tem um problema que podemos resolver juntos?", linkedinCta: "Conectar no LinkedIn", emailLabel: "E-mail", locationLabel: "Localização", location: "Manaus, Amazonas, Brasil" },
   },
 } as const;
