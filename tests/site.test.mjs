@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const pages = [
-  ["out/index.html", "I build security tools at iFood."],
-  ["out/pt/index.html", "Desenvolvo ferramentas de segurança no iFood."],
+  ["out/index.html", "At iFood, I investigate"],
+  ["out/pt/index.html", "No iFood, investigo"],
   ["out/pondersec/index.html", "Technical &amp; research case study"],
   ["out/pt/pondersec/index.html", "Case study técnico e de pesquisa"],
 ];
