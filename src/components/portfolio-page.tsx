@@ -53,7 +53,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
 
       <Section id="pondersec" index={c.sections.pondersec[0]} title={c.sections.pondersec[1]} intro={c.sections.pondersec[2]} className="bg-[var(--surface)]">
         <article className="featured-project">
-          <a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="product-preview focus-ring" aria-label={c.featured.official}><Image src="/pondersec-official.png" alt={c.featured.imageAlt} width={1440} height={900} sizes="(max-width: 900px) 100vw, 52vw" /></a>
+          <a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="product-preview focus-ring" aria-label={c.featured.official}><Image src={locale === "en" ? "/pondersec-official-en.png" : "/pondersec-official.png"} alt={c.featured.imageAlt} width={1440} height={900} sizes="(max-width: 900px) 100vw, 52vw" /></a>
           <div className="featured-copy"><p className="eyebrow">{c.featured.kicker}</p><h3>{c.featured.title}</h3><p>{c.featured.summary}</p><div className="evidence-note"><strong>{locale === "pt" ? "Minha contribuição" : "My contribution"}</strong><p>{c.featured.evidence}</p></div><div className="link-cluster"><a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="button-link focus-ring">{c.featured.official}<ArrowUpRight className="size-4" /></a><a href={c.pondersecRepo} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">{c.featured.source}<ArrowUpRight className="size-4" /></a><a href={caseHref} className="text-link focus-ring">{c.featured.caseStudy}<ArrowUpRight className="size-4" /></a></div></div>
         </article>
         <article className="client-case">
