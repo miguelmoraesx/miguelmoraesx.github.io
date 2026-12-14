@@ -9,6 +9,39 @@ export function PortfolioMotion({ locale }: { locale: "en" | "pt" }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let frame = 0;
+    let active: HTMLElement | null = null;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      active?.style.removeProperty("--pointer-x");
+      active?.style.removeProperty("--pointer-y");
+      active = null;
+    };
+    const move = (event: PointerEvent) => {
+      if (root.dataset.motion !== "active" || !finePointer.matches) return;
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(".hero, .project-row, .skill-group") : null;
+      if (active !== target) reset();
+      active = target;
+      if (!target) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = target.getBoundingClientRect();
+        target.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
+        target.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
+      });
+    };
+    document.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", reset);
+    return () => {
+      reset();
+      document.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", reset);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations = new Set<Animation>();
     let observer: IntersectionObserver | undefined;
@@ -47,11 +80,22 @@ export function PortfolioMotion({ locale }: { locale: "en" | "pt" }) {
   useEffect(() => {
     const element = control.current;
     if (!element || !("IntersectionObserver" in window)) return;
+    const hero = element.closest(".hero");
+    const updateVisibility = () => {
+      document.documentElement.dataset.tabHidden = String(document.hidden);
+    };
     const observer = new IntersectionObserver(([entry]) => {
       element.dataset.visible = String(entry.isIntersecting);
+      if (hero instanceof HTMLElement) hero.dataset.visible = String(entry.isIntersecting);
     });
-    observer.observe(element);
-    return () => observer.disconnect();
+    observer.observe(hero || element);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateVisibility);
+      delete document.documentElement.dataset.tabHidden;
+    };
   }, []);
 
   return <div className="motion-composition" ref={control}>
@@ -61,6 +105,8 @@ export function PortfolioMotion({ locale }: { locale: "en" | "pt" }) {
       <g className="signal-orbit signal-orbit-secondary"><ellipse cx="140" cy="80" rx="65" ry="65" /><circle cx="140" cy="15" r="3" /></g>
       <path className="signal-cross" d="M130 80H150M140 70V90" />
       <circle className="signal-core" cx="140" cy="80" r="21" />
+      <circle className="signal-pulse" cx="140" cy="80" r="30" />
+      <circle className="signal-pulse signal-pulse-delayed" cx="140" cy="80" r="30" />
     </svg>
     <button type="button" className="motion-toggle focus-ring" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
       <span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span>

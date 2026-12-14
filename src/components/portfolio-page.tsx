@@ -32,6 +32,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
     <Header brand={c.shortName} nav={c.nav} languageLabel={c.languageLabel} languageHref={c.languageHref} theme={c.theme} menu={c.menu} homeHref={home} linkedin={c.linkedin} github={c.github} />
     <main id="main-content">
       <section id="top" className="hero border-b border-[var(--line)]">
+        <div className="hero-atmosphere" aria-hidden="true"><i /><i /><span /></div>
         <div className="page-container hero-layout">
           <div className="hero-main">
             <p className="eyebrow">{c.hero.eyebrow}</p>
