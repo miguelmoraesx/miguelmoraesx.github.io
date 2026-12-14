@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const pages = [
-  ["out/index.html", "Engineering secure systems across AI, Android, and research"],
-  ["out/pt/index.html", "Engenharia de sistemas seguros entre IA, Android e pesquisa"],
+  ["out/index.html", "I build security tools at iFood."],
+  ["out/pt/index.html", "Desenvolvo ferramentas de segurança no iFood."],
   ["out/pondersec/index.html", "Technical &amp; research case study"],
   ["out/pt/pondersec/index.html", "Case study técnico e de pesquisa"],
 ];
@@ -30,7 +30,7 @@ test("homepage includes the required professional, project, and academic content
   for (const marker of [
     "Freelance Software Engineer",
     "Android System Security",
-    "AI &amp; agentic security",
+    "Agent orchestration",
     "Functional Farkle",
     "Concurrency Control in Operating Systems",
     "Workshop / Minicourse",

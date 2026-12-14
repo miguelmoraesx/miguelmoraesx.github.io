@@ -41,30 +41,30 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
             <p className="hero-body">{c.hero.body}</p>
             <a className="disclosure-badge focus-ring" href="#cves"><strong>{disclosures.length}</strong><span>{locale === "pt" ? "CVEs publicados" : "Published CVEs"}</span><span className="disclosure-badge-types">XSS · SQLi</span></a>
             <nav className="hero-actions" aria-label={locale === "pt" ? "Atalhos da página" : "Page shortcuts"}>
-              <a href="#experience" className="button-link focus-ring">{c.hero.primary}</a>
-              <a href="#projects" className="button-link button-link-secondary focus-ring">{c.hero.projects}</a>
-              <a href="#research" className="text-link focus-ring">{c.hero.research}</a>
+              <a href="#pondersec" className="button-link focus-ring">{c.hero.primary}</a>
+              <a href="#contact" className="text-link focus-ring">{c.hero.contact}</a>
             </nav>
           </div>
           <aside className="hero-aside">
             <PortfolioMotion />
-            <p className="eyebrow">{locale === "pt" ? "Áreas principais" : "Core domains"}</p>
-            <ul className="domain-list">{c.hero.domains.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ul>
-            <p className="eyebrow profile-label">{c.hero.profileLinks}</p>
-            <div className="profile-links"><a href={c.linkedin} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">LinkedIn<ArrowUpRight className="size-4" /></a><a href={c.github} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">GitHub<ArrowUpRight className="size-4" /></a></div>
           </aside>
         </div>
       </section>
 
-      <Section id="experience" index={c.sections.experience[0]} title={c.sections.experience[1]} intro={c.sections.experience[2]}>
-        <ExperienceList items={c.experience} />
-      </Section>
-
       <Section id="pondersec" index={c.sections.pondersec[0]} title={c.sections.pondersec[1]} intro={c.sections.pondersec[2]} className="bg-[var(--surface)]">
         <article className="featured-project">
           <a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="product-preview focus-ring" aria-label={c.featured.official}><Image src="/pondersec-official.png" alt={c.featured.imageAlt} width={1440} height={900} sizes="(max-width: 900px) 100vw, 52vw" /></a>
-          <div className="featured-copy"><p className="eyebrow">{c.featured.kicker}</p><h3>{c.featured.title}</h3><p>{c.featured.summary}</p><div className="evidence-note"><strong>{locale === "pt" ? "Escopo verificável" : "Verifiable scope"}</strong><p>{c.featured.evidence}</p></div><div className="link-cluster"><a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="button-link focus-ring">{c.featured.official}<ArrowUpRight className="size-4" /></a><a href={c.pondersecRepo} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">{c.featured.source}<ArrowUpRight className="size-4" /></a><a href={caseHref} className="text-link focus-ring">{c.featured.caseStudy}<ArrowUpRight className="size-4" /></a></div></div>
+          <div className="featured-copy"><p className="eyebrow">{c.featured.kicker}</p><h3>{c.featured.title}</h3><p>{c.featured.summary}</p><div className="evidence-note"><strong>{locale === "pt" ? "Minha contribuição" : "My contribution"}</strong><p>{c.featured.evidence}</p></div><div className="link-cluster"><a href={c.pondersecSite} target="_blank" rel="noopener noreferrer" className="button-link focus-ring">{c.featured.official}<ArrowUpRight className="size-4" /></a><a href={c.pondersecRepo} target="_blank" rel="noopener noreferrer" className="text-link focus-ring">{c.featured.source}<ArrowUpRight className="size-4" /></a><a href={caseHref} className="text-link focus-ring">{c.featured.caseStudy}<ArrowUpRight className="size-4" /></a></div></div>
         </article>
+        <article className="client-case">
+          <p className="eyebrow">{locale === "pt" ? "Freelance · 2025" : "Client work · 2025"}</p>
+          <h3>{locale === "pt" ? "Sites e automação para clientes" : "Websites and workflow automation"}</h3>
+          <p>{locale === "pt" ? "Os clientes precisavam manter seus sites e reduzir tarefas manuais. Trabalhei com eles para definir o que precisava mudar, desenvolvi sites em WordPress e usei n8n para automatizar tarefas repetitivas. O feedback dos clientes orientou os ajustes antes da entrega." : "My clients needed to maintain their websites and reduce manual work. We agreed on what needed to change, then I built WordPress sites and used n8n to automate repetitive tasks. I revised the work based on their feedback before handoff."}</p>
+        </article>
+      </Section>
+
+      <Section id="experience" index={c.sections.experience[0]} title={c.sections.experience[1]} intro={c.sections.experience[2]}>
+        <ExperienceList items={c.experience} />
       </Section>
 
       <Section id="projects" index={c.sections.work[0]} title={c.sections.work[1]} intro={c.sections.work[2]}>
@@ -88,7 +88,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
       </Section>
 
       <Section id="contact" index={c.sections.contact[0]} title={c.sections.contact[1]} intro={c.sections.contact[2]}>
-        <div className="contact-layout"><div><h3>{c.contact.heading}</h3><div className="hero-actions"><a href={c.linkedin} target="_blank" rel="noopener noreferrer" className="button-link focus-ring">{c.contact.linkedinCta}<ArrowUpRight className="size-4" /></a><a href={c.github} target="_blank" rel="noopener noreferrer" className="button-link button-link-secondary focus-ring">GitHub<ArrowUpRight className="size-4" /></a></div></div><dl><div><dt className="eyebrow">{c.contact.emailLabel}</dt><dd><a href={`mailto:${c.email}`} className="focus-ring">{c.email}</a></dd></div><div><dt className="eyebrow">{c.contact.locationLabel}</dt><dd>{c.contact.location}</dd></div></dl></div>
+        <div className="contact-layout"><div><h3>{c.contact.heading}</h3><div className="hero-actions"><a href={c.linkedin} target="_blank" rel="noopener noreferrer" className="button-link focus-ring">{c.contact.linkedinCta}<ArrowUpRight className="size-4" /></a><a href={c.github} target="_blank" rel="noopener noreferrer" className="button-link button-link-secondary focus-ring">GitHub<ArrowUpRight className="size-4" /></a></div></div><dl><div><dd><a className="text-link focus-ring" href={locale === "pt" ? "/pt/curriculo/" : "/resume/"}>{locale === "pt" ? "Currículo" : "Résumé"}</a></dd></div><div><dt className="eyebrow">{c.contact.emailLabel}</dt><dd><a href={`mailto:${c.email}`} className="focus-ring">{c.email}</a></dd></div><div><dt className="eyebrow">{c.contact.locationLabel}</dt><dd>{c.contact.location}</dd></div></dl></div>
       </Section>
     </main>
     <Footer name={c.name} location={c.contact.location} email={c.email} linkedin={c.linkedin} github={c.github} />
