@@ -20,7 +20,7 @@ export function PortfolioMotion({ locale }: { locale: "en" | "pt" }) {
     };
     const move = (event: PointerEvent) => {
       if (root.dataset.motion !== "active" || !finePointer.matches) return;
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(".hero, .project-row, .skill-group") : null;
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(".hero, .project-row, .skill-group, .cve-card") : null;
       if (active !== target) reset();
       active = target;
       if (!target) return;
@@ -64,7 +64,7 @@ export function PortfolioMotion({ locale }: { locale: "en" | "pt" }) {
           animation.onfinish = () => animations.delete(animation);
         });
       }, { threshold: 0.08 });
-      document.querySelectorAll(".section-heading, .experience-entry, .featured-project, .project-row, .research-item, .skill-group, .education-layout, .awards-list article, .contact-layout").forEach(element => observer?.observe(element));
+      document.querySelectorAll(".section-heading, .cve-card, .experience-entry, .featured-project, .project-row, .research-item, .skill-group, .education-layout, .awards-list article, .contact-layout").forEach(element => observer?.observe(element));
     };
     sync();
     preference.addEventListener("change", sync);

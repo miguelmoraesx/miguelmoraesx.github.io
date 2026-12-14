@@ -8,6 +8,8 @@ import { ProjectList } from "./project-list";
 import { Section } from "./section";
 import { SkillsGrid } from "./skills-grid";
 import { PortfolioMotion } from "./portfolio-motion";
+import { SecurityDisclosures } from "./security-disclosures";
+import { disclosures } from "@/data/disclosures";
 
 export function PortfolioPage({ locale }: { locale: Locale }) {
   const c = getContent(locale);
@@ -38,6 +40,7 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
             <p className="eyebrow">{c.hero.eyebrow}</p>
             <h1>{c.hero.headline}</h1>
             <p className="hero-body">{c.hero.body}</p>
+            <a className="disclosure-badge focus-ring" href="#cves"><strong>{disclosures.length}</strong><span>{locale === "pt" ? "CVEs publicados" : "Published CVEs"}</span><span className="disclosure-badge-types">XSS · SQLi</span></a>
             <nav className="hero-actions" aria-label={locale === "pt" ? "Atalhos da página" : "Page shortcuts"}>
               <a href="#experience" className="button-link focus-ring">{c.hero.primary}</a>
               <a href="#projects" className="button-link button-link-secondary focus-ring">{c.hero.projects}</a>
@@ -53,6 +56,8 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
           </aside>
         </div>
       </section>
+
+      <SecurityDisclosures locale={locale} />
 
       <Section id="experience" index={c.sections.experience[0]} title={c.sections.experience[1]} intro={c.sections.experience[2]}>
         <ExperienceList items={c.experience} />

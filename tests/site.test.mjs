@@ -44,3 +44,19 @@ test("Portuguese homepage keeps academic formats distinct", async () => {
   assert.ok(html.includes("Trabalho apresentado · Extensão"));
   assert.ok(!html.includes("Cybersecurity expert"));
 });
+
+test("both languages publish the CVEs with their corresponding primary sources", async () => {
+  for (const path of ["out/index.html", "out/pt/index.html"]) {
+    const html = await readFile(path, "utf8");
+    assert.ok(html.includes('id="cves"'));
+    for (const [id, kind, entry, submission, advisory] of [
+      ["CVE-2026-150438", "Cross-Site Scripting (XSS)", "456774", "1093806", "advisory-xss"],
+      ["CVE-2026-150468", "SQL Injection (SQLi)", "456817", "1093807", "advisory-sql"],
+    ]) {
+      const card = html.match(new RegExp(`<article[^>]*aria-labelledby="${id}-title"[\\s\\S]*?</article>`))?.[0];
+      assert.ok(card, `${path}: missing ${id}`);
+      for (const marker of [kind, `https://www.cve.org/CVERecord?id=${id}`, `https://vuldb.com/vuln/${entry}`, `https://vuldb.com/submit/${submission}`, `/${advisory}/advisory.md`, "miguelmoraesx"])
+        assert.ok(card.includes(marker), `${id}: missing ${marker}`);
+    }
+  }
+});
